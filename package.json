@@ -1,0 +1,16 @@
+{
+  "name": "cartelera-cine",
+  "version": "1.0.0",
+  "description": "Aplicación de ejemplo con Node.js para la asignatura LIS941 - Desafío 1",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "author": "",
+  "license": "MIT"
+}

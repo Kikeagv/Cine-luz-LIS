@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Karla:wght@400;500;700&display=swap');
+
+:root {
+  --noche: #0e1526;
+  --telon: #182140;
+  --borde: #2a3560;
+  --ambar: #f2b33d;
+  --papel: #efeada;
+  --texto: #dfe3f0;
+  --tenue: #8e97b8;
+  --rojo: #c8503f;
+  --display: 'Oswald', 'Arial Narrow', sans-serif;
+  --cuerpo: 'Karla', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--texto);
+  font-family: var(--cuerpo);
+  line-height: 1.6;
+}
+
+a { color: var(--ambar); }
+
+:focus-visible {
+  outline: 2px solid var(--ambar);
+  outline-offset: 3px;
+}
+
+/* --- Marquesina: la tira de focos es el elemento distintivo del sitio --- */
+.focos {
+  height: 14px;
+  background-image: radial-gradient(circle, var(--ambar) 0 3px, transparent 3.5px);
+  background-size: 26px 14px;
+  background-position: center;
+  opacity: 0.85;
+}
+
+.marquesina {
+  background: var(--telon);
+  border-bottom: 1px solid var(--borde);
+}
+
+.marquesina__interior {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--papel);
+  text-decoration: none;
+}
+
+.logo span { color: var(--ambar); }
+
+.marquesina nav {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.marquesina nav a { text-decoration: none; color: var(--tenue); }
+.marquesina nav a:hover { color: var(--papel); }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+/* --- Tipografía --- */
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+  color: var(--papel);
+}
+
+h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); }
+h2 { font-size: 1.4rem; }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ambar);
+  margin: 0 0 0.35rem;
+}
+
+.bajada { color: var(--tenue); max-width: 52ch; }
+
+.portada { margin-bottom: 2.5rem; }
+.portada--error h1 { color: var(--rojo); }
+
+/* --- Cartelera --- */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.pelicula {
+  background: var(--telon);
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  padding: 1.25rem;
+}
+
+.pelicula h2 { margin-top: 0.35rem; }
+.pelicula h2 a { color: var(--papel); text-decoration: none; }
+.pelicula h2 a:hover { color: var(--ambar); }
+
+.pelicula__meta {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tenue);
+}
+
+.clasificacion {
+  border: 1px solid var(--ambar);
+  color: var(--ambar);
+  padding: 0 0.4rem;
+}
+
+.sinopsis { color: var(--tenue); font-size: 0.95rem; }
+
+.pelicula__pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0;
+  border-top: 1px solid var(--borde);
+  padding-top: 0.75rem;
+}
+
+.pelicula__pie strong { font-family: var(--mono); color: var(--ambar); }
+.asientos { font-size: 0.8rem; color: var(--tenue); text-align: right; }
+
+/* --- Detalle y formulario --- */
+.detalle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.precio { font-family: var(--mono); color: var(--ambar); }
+
+.volver {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.formulario {
+  background: var(--telon);
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.formulario h3 { margin: 0; }
+
+.formulario label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--tenue);
+}
+
+.formulario input,
+.formulario select {
+  font: inherit;
+  padding: 0.55rem 0.65rem;
+  background: var(--noche);
+  border: 1px solid var(--borde);
+  border-radius: 3px;
+  color: var(--texto);
+}
+
+button, .boton {
+  font-family: var(--display);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--ambar);
+  color: var(--noche);
+  border: none;
+  border-radius: 3px;
+  padding: 0.7rem 1.4rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+button:hover, .boton:hover { background: var(--papel); }
+
+/* --- Tablas --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.25rem;
+  font-size: 0.92rem;
+}
+
+th {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--tenue);
+  border-bottom: 1px solid var(--borde);
+  padding: 0.5rem 0.6rem;
+}
+
+td {
+  padding: 0.65rem 0.6rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+td.dato { font-family: var(--mono); }
+tr.agotada { color: var(--tenue); }
+
+.etiqueta {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--rojo);
+  border: 1px solid var(--rojo);
+  padding: 0 0.4rem;
+}
+
+/* --- Filtros de fecha --- */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.chip {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-decoration: none;
+  color: var(--tenue);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  padding: 0.25rem 0.85rem;
+}
+
+.chip--activo { color: var(--noche); background: var(--ambar); border-color: var(--ambar); }
+
+/* --- Boleto: la perforación imita el talón que se corta en taquilla --- */
+.boletos { display: grid; gap: 1.25rem; }
+
+.boleto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  background: var(--papel);
+  color: var(--noche);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.boleto--grande { margin-bottom: 1.5rem; }
+.boleto__cuerpo { padding: 1.25rem 1.5rem; }
+
+.boleto__talon {
+  padding: 1.25rem 1.5rem;
+  border-left: 2px dashed rgba(14, 21, 38, 0.35);
+  background: rgba(14, 21, 38, 0.05);
+}
+
+.boleto .eyebrow { color: #8a6a1f; }
+
+.boleto__nombre {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  margin: 0.25rem 0;
+}
+
+.boleto__dato { font-family: var(--mono); font-size: 0.82rem; margin: 0.15rem 0; color: #46506e; }
+
+.codigo {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  margin: 0.25rem 0;
+}
+
+.total { font-family: var(--mono); font-weight: 600; margin: 0.5rem 0 0; }
+
+.aviso {
+  border-left: 3px solid var(--ambar);
+  padding-left: 0.9rem;
+  color: var(--tenue);
+}
+
+footer {
+  border-top: 1px solid var(--borde);
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--tenue);
+}
+
+@media (max-width: 720px) {
+  .detalle { grid-template-columns: 1fr; }
+  .boleto { grid-template-columns: 1fr; }
+  .boleto__talon { border-left: none; border-top: 2px dashed rgba(14, 21, 38, 0.35); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
