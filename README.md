@@ -1,8 +1,8 @@
-# Cine Luz — cartelera y reserva de boletos
+# Cine Luz - cartelera y reserva de boletos
 
 Aplicación de ejemplo para el Desafío 1 de Lenguajes Interpretados en el Servidor (LIS941), Universidad Don Bosco.
 
-Está construida únicamente con el módulo `http` de Node.js. No usa Express ni ningún otro paquete de npm, así que la carpeta `node_modules` ni siquiera se genera. Tampoco usa base de datos: los datos viven en memoria mientras el proceso esté corriendo, tal como permite el enunciado del anexo.
+Está construida únicamente con el módulo `http` de Node.js. No usa Express ni ningún otro paquete de npm, así que la carpeta `node_modules` ni siquiera se genera. Tampoco usa base de datos: los datos viven en memoria mientras el proceso esté corriendo.
 
 ## Requisitos
 
@@ -58,7 +58,8 @@ Cualquier otra ruta responde con una página 404.
 ```
 cartelera-cine/
 ├── public/
-│   └── estilos.css
+│   ├── estilos.css
+│   └── images/          # arte optimizado de la cartelera
 ├── src/
 │   ├── cartelera.js     # clase Cartelera (extiende EventEmitter)
 │   ├── datos.js         # películas y funciones en memoria

@@ -33,13 +33,13 @@ let ultimoError = null;
 
 cartelera.on('reservaCreada', (reserva, funcion, pelicula) => {
   console.log(
-    `[reserva] ${reserva.codigo} · ${pelicula.titulo} · ${funcion.fecha} ${funcion.hora} · ` +
+    `[reserva] ${reserva.codigo}, ${pelicula.titulo}, ${funcion.fecha} ${funcion.hora}, ` +
     `${reserva.cantidad} boleto(s) a nombre de ${reserva.nombre}`
   );
 });
 
 cartelera.on('funcionAgotada', (funcion, pelicula) => {
-  console.warn(`[agotada] ${pelicula.titulo} — ${funcion.sala}, ${funcion.fecha} ${funcion.hora} se quedó sin asientos.`);
+  console.warn(`[agotada] ${pelicula.titulo} - ${funcion.sala}, ${funcion.fecha} ${funcion.hora} se quedó sin asientos.`);
 });
 
 // Sin este oyente, cualquier emisión de 'error' terminaría el proceso.
@@ -103,6 +103,7 @@ const TIPOS_MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.svg': 'image/svg+xml'
 };
 

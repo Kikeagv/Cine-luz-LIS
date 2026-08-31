@@ -10,6 +10,8 @@ const peliculas = [
     duracion: 118,
     clasificacion: 'B',
     sinopsis: 'Un maquinista a punto de jubilarse descubre que la ruta que manejó durante treinta años será cancelada, y decide hacer un viaje final sin autorización.',
+    imagen: '/public/images/pelicula-tren.webp',
+    alt: 'Un tren azul se aleja por unas vías mojadas entre montañas al anochecer.',
     precio: 4.5
   },
   {
@@ -19,6 +21,8 @@ const peliculas = [
     duracion: 94,
     clasificacion: 'A',
     sinopsis: 'Cuatro comunidades a los pies del Chaparrastique cuentan cómo aprendieron a vivir con las erupciones.',
+    imagen: '/public/images/pelicula-volcan.webp',
+    alt: 'Un volcán se levanta sobre una comunidad entre neblina y luz de amanecer.',
     precio: 3.75
   },
   {
@@ -28,6 +32,8 @@ const peliculas = [
     duracion: 132,
     clasificacion: 'C',
     sinopsis: 'Una conductora de bus interurbano queda en medio de una persecución que no buscó.',
+    imagen: '/public/images/pelicula-ruta.webp',
+    alt: 'Un bus avanza por una carretera mojada entre montañas durante la noche.',
     precio: 5.0
   },
   {
@@ -37,6 +43,8 @@ const peliculas = [
     duracion: 101,
     clasificacion: 'B',
     sinopsis: 'Una familia se muda a una colonia tranquila y empieza a recibir cartas dirigidas a los dueños anteriores.',
+    imagen: '/public/images/pelicula-casa.webp',
+    alt: 'Una casa silenciosa tiene una ventana encendida y un sobre sobre el muro.',
     precio: 4.5
   }
 ];
