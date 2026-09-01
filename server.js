@@ -229,7 +229,7 @@ const servidor = http.createServer(async (req, res) => {
 });
 
 servidor.listen(PUERTO, () => {
-  console.log(`Cine Luz escuchando en http://${HOST}:${PUERTO}`);
+  console.log(`Cine Luz corriendo en http://${HOST}:${PUERTO}`);
 });
 
 // El servidor también es un EventEmitter: aquí se atiende el error más común

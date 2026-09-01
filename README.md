@@ -80,17 +80,6 @@ cartelera-cine/
 
 **Eventos.** La clase `Cartelera` extiende `EventEmitter` y emite tres eventos: `reservaCreada` cuando se aparta un boleto, `funcionAgotada` cuando una reserva deja la sala en cero asientos, y `error` cuando los datos no pasan la validación. Los tres oyentes están registrados al inicio de `server.js`.
 
-## Para la defensa
-
-Con el servidor corriendo y la terminal visible, esta secuencia dispara los tres eventos en orden:
-
-1. Reservar 2 boletos para la función de las 17:00 de *Volcán* (quedan 3 asientos). En la terminal aparece `[reserva]`.
-2. Reservar 1 boleto más para la misma función. Aparecen `[reserva]` y enseguida `[agotada]`, porque la sala llegó a cero.
-3. Intentar reservar otro boleto en esa misma función. Aparece `[rechazada]` y el navegador muestra un 400 explicando cuántos asientos quedaban.
-4. Volver al detalle de *Volcán*: la función ahora aparece marcada como agotada y ya no está en el formulario.
-
-Para demostrar por qué el evento `error` necesita un oyente, comentar la línea `cartelera.on('error', ...)` en `server.js` y repetir el paso 3. El proceso se cae con una excepción no capturada, que es el comportamiento por defecto de `EventEmitter`.
-
 ## Nota sobre seguridad
 
 Las rutas de `/public/` pasan por una comprobación que impide salir de esa carpeta. En la práctica la clase `URL` ya normaliza los `..` antes de que la petición llegue al servidor, así que una solicitud a `/public/../server.js` termina como `/server.js` y cae en el 404. La comprobación explícita se mantiene como segunda barrera.
